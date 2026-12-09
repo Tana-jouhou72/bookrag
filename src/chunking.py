@@ -5,7 +5,12 @@ from pathlib import Path
 def chunk_text(text, chunk_size, overlap):
     chunks = []
     start = 0
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be positive")
 
+    if overlap < 0 or overlap >= chunk_size:
+        raise ValueError("overlap must be >= 0 and < chunk_size")
+    
     while start < len(text):
         end = start + chunk_size
         chunk = text[start:end]
@@ -28,15 +33,16 @@ def chunk_pdf(pdf_path, chunk_size, overlap):
 
     return all_chunks
 
-all_chunks = chunk_pdf("/Users/tana/Desktop/study/projects/bookrag/data/book/ch9.pdf", 500, 100)
+if __name__ == "__main__":
+    all_chunks = chunk_pdf("/Users/tana/Desktop/study/projects/bookrag/data/book/ch9.pdf", 500, 100)
 
-output_dir = Path("/Users/tana/Desktop/study/projects/bookrag/data/processed")
-output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir = Path("/Users/tana/Desktop/study/projects/bookrag/data/processed")
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-output_path = output_dir / "chunks.json"
+    output_path = output_dir / "chunks.json"
 
-with open(output_path, "w", encoding="utf-8") as file:
-    json.dump(all_chunks, file, ensure_ascii=False, indent=2)
+    with open(output_path, "w", encoding="utf-8") as file:
+        json.dump(all_chunks, file, ensure_ascii=False, indent=2)
 
 
 
