@@ -62,7 +62,7 @@ if __name__ == "__main__":
         question,
         model,
         collection,
-        top_k=3,
+        top_k=6,
         document=document or None,  # empty input -> search all PDFs
     )
 
