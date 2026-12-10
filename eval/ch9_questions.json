@@ -1,0 +1,22 @@
+[
+  {"question": "Who invented the first artificial neural network and when?", "document": "ch9.pdf", "pages": [1, 2]},
+  {"question": "Why is the current wave of interest in neural networks different from earlier ones?", "document": "ch9.pdf", "pages": [2, 3]},
+  {"question": "What are the parts of a biological neuron?", "document": "ch9.pdf", "pages": [3]},
+  {"question": "How can a network of simple neurons compute logical AND or OR?", "document": "ch9.pdf", "pages": [7, 8]},
+  {"question": "What is a threshold logic unit and how does it compute its output?", "document": "ch9.pdf", "pages": [9, 10]},
+  {"question": "What idea from neuroscience inspired the perceptron training rule?", "document": "ch9.pdf", "pages": [12]},
+  {"question": "Why can't a perceptron solve the XOR problem?", "document": "ch9.pdf", "pages": [14]},
+  {"question": "What is a deep neural network?", "document": "ch9.pdf", "pages": [17]},
+  {"question": "How does backpropagation compute gradients and update the weights?", "document": "ch9.pdf", "pages": [17, 18, 19]},
+  {"question": "Why must hidden layer weights be initialized randomly instead of zero?", "document": "ch9.pdf", "pages": [19]},
+  {"question": "Why do we need nonlinear activation functions between layers?", "document": "ch9.pdf", "pages": [20]},
+  {"question": "How many output neurons does an MLP need for regression?", "document": "ch9.pdf", "pages": [22, 27]},
+  {"question": "Which loss should I use for regression when the data has many outliers?", "document": "ch9.pdf", "pages": [26, 27]},
+  {"question": "Which output activation is used for multiclass classification?", "document": "ch9.pdf", "pages": [28, 30]},
+  {"question": "Why scale image pixels with MinMaxScaler rather than StandardScaler?", "document": "ch9.pdf", "pages": [33, 34]},
+  {"question": "Why are the predicted probabilities of neural networks often too confident?", "document": "ch9.pdf", "pages": [34, 35]},
+  {"question": "How many hidden layers should I start with?", "document": "ch9.pdf", "pages": [35, 36]},
+  {"question": "What is the stretch pants approach for choosing layer sizes?", "document": "ch9.pdf", "pages": [37]},
+  {"question": "How can I find a good learning rate?", "document": "ch9.pdf", "pages": [38]},
+  {"question": "Is it better to train with small or large batch sizes?", "document": "ch9.pdf", "pages": [38, 39]}
+]
