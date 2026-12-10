@@ -1,3 +1,5 @@
+**English** | [日本語](README.ja.md)
+
 # BookRAG 📚
 
 Ask questions about technical book chapters (PDF) and get answers **with the source PDF and page number**, running fully locally.
