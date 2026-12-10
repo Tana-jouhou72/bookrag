@@ -17,13 +17,31 @@ def text_to_embedding(chunks, model):
     return embeddings
 
 if __name__ == "__main__":
-    dir = Path("/Users/tana/Desktop/study/projects/bookrag/data/processed")
+    project_dir = Path(__file__).resolve().parent.parent
+    processed_dir = project_dir / "data" / "processed"
 
-    with open(dir / "chunks.json", encoding="utf-8") as file:
+    # Ask which PDF's chunks to embed
+    pdf_name = input("PDF name (without extension): ").strip()
+
+    chunks_path = processed_dir / f"{pdf_name}_chunks.json"
+    embeddings_path = processed_dir / f"{pdf_name}_embeddings.npy"
+
+    # Check if chunks file exists
+    if not chunks_path.exists():
+        print(f"Chunks file not found: {chunks_path}")
+        raise SystemExit(1)
+
+    # Load chunks
+    with open(chunks_path, encoding="utf-8") as file:
         chunks = json.load(file)
 
+    # Load model and generate embeddings
     model = SentenceTransformer(MODEL_NAME, device="mps")
     embeddings = text_to_embedding(chunks, model)
 
     print("Chunks:", len(chunks), "Embeddings:", embeddings.shape)
-    np.save(dir / "embeddings.npy", embeddings)
+
+    # Save embeddings
+    np.save(embeddings_path, embeddings)
+
+    print(f"Saved embeddings: {embeddings_path.name}")

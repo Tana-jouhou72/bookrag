@@ -1,22 +1,22 @@
 
-import json
-import numpy as np
+import chromadb
 from pathlib import Path
 from sentence_transformers import SentenceTransformer
+import numpy as np
 
 MODEL_NAME = "all-MiniLM-L6-v2"
 
-processed_dir = Path(
-    "/Users/tana/Desktop/study/projects/bookrag/data/processed"
+project_dir = Path(__file__).resolve().parent.parent
+
+database_path = project_dir / "chroma_db"
+
+client = chromadb.PersistentClient(
+    path=str(database_path)
 )
 
-# Load chunks
-with open(processed_dir / "chunks.json", encoding="utf-8") as file:
-    loaded_chunks = json.load(file)
-
-# Load embeddings
-loaded_embeddings = np.load(processed_dir / "embeddings.npy")
-
+collection = client.get_collection(
+    name="book_chunks"
+)
 
 def retrieve_chunks(question, model, chunks, embeddings, top_k=3):
 
