@@ -1,6 +1,7 @@
 import chromadb
 from pathlib import Path
 from sentence_transformers import SentenceTransformer
+from device import get_device
 
 MODEL_NAME = "all-MiniLM-L6-v2"
 COLLECTION_NAME = "book_chunks"
@@ -53,7 +54,7 @@ if __name__ == "__main__":
     print(f"Connected: {collection.count()} chunks in '{COLLECTION_NAME}'")
 
     # Load model once
-    model = SentenceTransformer(MODEL_NAME, device="mps")
+    model = SentenceTransformer(MODEL_NAME, device=get_device())
 
     question = input("Question: ").strip()
     document = input("Search in which PDF? (e.g. ch9.pdf, Enter = all): ").strip()

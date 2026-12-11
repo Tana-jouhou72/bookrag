@@ -2,6 +2,7 @@ from sentence_transformers import SentenceTransformer
 import json
 from pathlib import Path
 import numpy as np
+from device import get_device
 
 MODEL_NAME = "all-MiniLM-L6-v2"
 
@@ -36,7 +37,7 @@ if __name__ == "__main__":
         chunks = json.load(file)
 
     # Load model and generate embeddings
-    model = SentenceTransformer(MODEL_NAME, device="mps")
+    model = SentenceTransformer(MODEL_NAME, device=get_device())
     embeddings = text_to_embedding(chunks, model)
 
     print("Chunks:", len(chunks), "Embeddings:", embeddings.shape)

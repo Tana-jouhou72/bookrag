@@ -1,0 +1,6 @@
+- Which book?
+- Which chapter?
+- Which PDF file?
+- Which page?
+- What does the relevant passage mean?
+- Can it summarize the surrounding concept?
