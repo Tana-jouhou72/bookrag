@@ -2,7 +2,7 @@ import chromadb
 import ollama
 from pathlib import Path
 from sentence_transformers import SentenceTransformer
-
+from device import get_device
 from retrieval import retrieve_chunks, MODEL_NAME, COLLECTION_NAME
 
 LLM_MODEL = "qwen3.5:9b" 
@@ -60,7 +60,7 @@ if __name__ == "__main__":
     collection = client.get_collection(name=COLLECTION_NAME)
 
     # Load embedding model once
-    model = SentenceTransformer(MODEL_NAME, device="mps")
+    model = SentenceTransformer(MODEL_NAME, device=get_device())
 
     question = input("Question: ").strip()
     document = input("Search in which PDF? (e.g. ch9.pdf, Enter = all): ").strip()

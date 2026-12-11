@@ -1,7 +1,7 @@
 import chromadb
 from pathlib import Path
 from sentence_transformers import SentenceTransformer
-
+from device import get_device
 from retrieval import retrieve_chunks, MODEL_NAME, COLLECTION_NAME
 from generation import generate_answer
 
@@ -33,7 +33,7 @@ if __name__ == "__main__":
     print("Loading...")
     client = chromadb.PersistentClient(path=str(project_dir / "chroma_db"))
     collection = client.get_collection(name=COLLECTION_NAME)
-    model = SentenceTransformer(MODEL_NAME, device="mps")
+    model = SentenceTransformer(MODEL_NAME, device=get_device())
     print(f"Ready: {collection.count()} chunks loaded.")
 
     document = input("Search in which PDF? (e.g. ch9.pdf, Enter = all): ").strip() or None

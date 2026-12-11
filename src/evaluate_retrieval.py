@@ -2,7 +2,7 @@ import json
 import chromadb
 from pathlib import Path
 from sentence_transformers import SentenceTransformer
-
+from device import get_device
 from retrieval import retrieve_chunks, MODEL_NAME, COLLECTION_NAME
 
 TOP_K = 6
@@ -53,6 +53,6 @@ if __name__ == "__main__":
     client = chromadb.PersistentClient(path=str(project_dir / "chroma_db"))
     collection = client.get_collection(name=COLLECTION_NAME)
 
-    model = SentenceTransformer(MODEL_NAME, device="mps")
+    model = SentenceTransformer(MODEL_NAME, device=get_device())
 
     evaluate(questions, model, collection)
